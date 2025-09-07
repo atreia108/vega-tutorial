@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Simulation Name="Outpost">
+	<RtiConfiguration Host="localhost" Port="8989" Federation="SEETestEnvironment" />
+	<Engine MinEntities="1000" MaxEntities="5000" />
+	<FomModules>
+		<Fom FilePath="resources/foms/OutpostBase.xml" />
+	</FomModules>
+	<ObjectClasses>
+		<ObjectClass Name="HLAobjectRoot.PhysicalEntity" Archetype="io.github.atreia108.outpost.archetypes.PhysicalEntity">
+			<Attribute Name="name" Sharing="PublishSubscribe">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAunicodeStringConverter" Trigger="0" />
+			</Attribute>
+			<Attribute Name="type" Sharing="PublishSubscribe">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAunicodeStringConverter" Trigger="1" />
+			</Attribute>
+			<Attribute Name="status" Sharing="PublishSubscribe">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAunicodeStringConverter" Trigger="2" />
+			</Attribute>
+			<Attribute Name="state" Sharing="PublishSubscribe">
+				<DataConverter Source="io.github.atreia108.outpost.converters.SpaceTimeCoordinateStateConverter" />
+			</Attribute>
+		</ObjectClass>
+		<ObjectClass Name="HLAobjectRoot.ReferenceFrame" Archetype="io.github.atreia108.outpost.archetypes.ReferenceFrame">
+			<Attribute Name="name" Sharing="Subscribe">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAunicodeStringConverter" Trigger="3" />
+			</Attribute>
+			<Attribute Name="parent_name" Sharing="Subscribe">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAunicodeStringConverter" Trigger="4" />
+			</Attribute>
+		</ObjectClass>
+	</ObjectClasses>
+	<InteractionClasses>
+		<InteractionClass Name="HLAinteractionRoot.CargoPickupRequest" Archetype="io.github.atreia108.outpost.archetypes.CargoPickupRequest" Sharing="Subscribe">
+			<Parameter Name="TargetEntityName">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAunicodeStringConverter" Trigger="5" />
+			</Parameter>
+			<Parameter Name="Waypoint">
+				<DataConverter Source="io.github.atreia108.outpost.converters.CargoWaypointConverter" />
+			</Parameter>
+		</InteractionClass>
+		<InteractionClass Name="HLAinteractionRoot.CargoUpdate" Archetype="io.github.atreia108.outpost.archetypes.CargoUpdate" Sharing="Publish">
+			<Parameter Name="EntityName">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAunicodeStringConverter" Trigger="6" />
+			</Parameter>
+			<Parameter Name="Amount">
+				<DataConverter Source="io.github.atreia108.outpost.converters.HLAinteger32BEConverter" />
+			</Parameter>
+		</InteractionClass>
+	</InteractionClasses>
+</Simulation>

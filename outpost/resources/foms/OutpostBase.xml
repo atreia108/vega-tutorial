@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<objectModel
+	xmlns="http://standards.ieee.org/IEEE1516-2010"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://standards.ieee.org/IEEE1516-2010 IEEE1516-DIF-2010.xsd"
+>
+	<modelIdentification>
+		<name>Outpost Module</name>
+		<type>FOM</type>
+		<version>1.0</version>
+		<securityClassification>unclassified</securityClassification>
+		<purpose></purpose>
+		<applicationDomain></applicationDomain>
+		<description>An extension to the SpaceFOM that demonstrates how the Vega framework can be used for developing simulations in the Simulation Exploration Experience (SEE) program.</description>
+		<useLimitation></useLimitation>
+		<other></other>
+	</modelIdentification>
+	<objects>
+		<objectClass>
+			<name>HLAobjectRoot</name>
+		</objectClass>
+	</objects>
+	<interactions>
+		<interactionClass>
+			<name>HLAinteractionRoot</name>
+			<interactionClass>
+				<name>CargoPickupRequest</name>
+				<sharing>PublishSubscribe</sharing>
+				<transportation>HLAreliable</transportation>
+				<order>Receive</order>
+				<semantics>The Mining Station sends this interaction to request the Outpost to send a rover to pick up cargo from a designated location.</semantics>
+				<parameter>
+					<name>TargetEntityName</name>
+					<dataType>HLAunicodeString</dataType>
+					<semantics>The name of the rover that should pick up the cargo.</semantics>
+				</parameter>
+				<parameter>
+					<name>Waypoint</name>
+					<dataType>positionVector</dataType>
+					<semantics>The cargo pick-up point.</semantics>
+				</parameter>
+			</interactionClass>
+			<interactionClass>
+				<name>CargoUpdate</name>
+				<sharing>PublishSubscribe</sharing>
+				<transportation>HLAreliable</transportation>
+				<order>Receive</order>
+				<semantics>The Lunar Rover sends this interaction when the level of cargo it is carrying changes such as when the cargo has been dropped off (reduced to 0) or picked up (changed to some positive amount).</semantics>
+				<parameter>
+					<name>EntityName</name>
+					<dataType>HLAunicodeString</dataType>
+					<semantics></semantics>
+				</parameter>
+				<parameter>
+					<name>Amount</name>
+					<dataType>HLAinteger32BE</dataType>
+					<semantics></semantics>
+				</parameter>
+			</interactionClass>
+		</interactionClass>
+	</interactions>
+	<dataTypes>
+		<simpleDataTypes />
+		<enumeratedDataTypes />
+		<arrayDataTypes />
+		<fixedRecordDataTypes />
+		<variantRecordDataTypes />
+	</dataTypes>
+	<notes />
+</objectModel>
