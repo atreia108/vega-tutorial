@@ -1,4 +1,4 @@
 Dependencies:
 
-Vega (Grab the latest release from https://www.github.com/atreia108/vega)
-Pitch pRTI libraries (located under the lib folder where your installed the program): booster1516.jar, prti1516e.jar, prticore.jar
+Vega (Grab the latest release from https://www.github.com/atreia108/vega/releases)
+Pitch pRTI libraries (located under the lib folder where you installed the program): booster1516.jar, prti1516e.jar, prticore.jar
