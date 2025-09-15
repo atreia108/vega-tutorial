@@ -80,7 +80,7 @@ public class World
 		Entity habitat = engine.createEntity();
 		
 		PositionComponent positionComponent = engine.createComponent(PositionComponent.class);
-		positionComponent.position = startPosition;
+		positionComponent.position = startPosition.cpy();
 		
 		ReferenceFrameComponent referenceFrameComponent = engine.createComponent(ReferenceFrameComponent.class);
 		referenceFrameComponent.name = "AitkenBasinLocalFixed";
@@ -110,7 +110,7 @@ public class World
 		Entity lunarRover = engine.createEntity();
 		
 		PositionComponent positionComponent = engine.createComponent(PositionComponent.class);
-		positionComponent.position = startPosition;
+		positionComponent.position = startPosition.cpy();
 		
 		ReferenceFrameComponent referenceFrameComponent = engine.createComponent(ReferenceFrameComponent.class);
 		referenceFrameComponent.name = "AitkenBasinLocalFixed";
